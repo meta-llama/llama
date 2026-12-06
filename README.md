@@ -70,6 +70,8 @@ torchrun --nproc_per_node 1 example_chat_completion.py \
 - Adjust the `max_seq_len` and `max_batch_size` parameters as needed.
 - This example runs the [example_chat_completion.py](example_chat_completion.py) found in this repository but you can change that to a different .py file.
 
+For Code Llama checkpoints such as `CodeLlama-7b-Instruct`, use the [Code Llama reference implementation](https://github.com/meta-llama/codellama). Its loader reads the checkpoint’s `rope_theta` parameter to compute the rotary position frequencies.
+
 ## Inference
 
 Different models require different model-parallel (MP) values:
