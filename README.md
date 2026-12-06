@@ -65,6 +65,7 @@ torchrun --nproc_per_node 1 example_chat_completion.py \
     --max_seq_len 512 --max_batch_size 6
 ```
 **Note**
+- Launch the example with `torchrun` even on a single GPU. It sets `RANK`, `WORLD_SIZE`, and the rendezvous address for PyTorch. If Python reports that `RANK` is missing, use the launch command above with your checkpoint paths.
 - Replace  `llama-2-7b-chat/` with the path to your checkpoint directory and `tokenizer.model` with the path to your tokenizer model.
 - The `–nproc_per_node` should be set to the [MP](#inference) value for the model you are using.
 - Adjust the `max_seq_len` and `max_batch_size` parameters as needed.
