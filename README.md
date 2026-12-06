@@ -82,13 +82,13 @@ Different models require different model-parallel (MP) values:
 
 All models support sequence length up to 4096 tokens, but we pre-allocate the cache according to `max_seq_len` and `max_batch_size` values. So set those according to your hardware.
 
-#For example, on a single machine with two GPUs, launch one worker per checkpoint shard for Llama 2 13B Chat.
+For example, on a single machine with two GPUs, launch one worker per checkpoint shard for Llama 2 13B Chat.
 
 ```bash
 torchrun --nproc_per_node 2 example_chat_completion.py --ckpt_dir llama-2-13b-chat/ --tokenizer_path tokenizer.model
 ```
 
-## Pretrained Models
+### Pretrained Models
 
 These models are not finetuned for chat or Q&A. They should be prompted so that the expected answer is the natural continuation of the prompt.
 
