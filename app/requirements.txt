@@ -1,4 +1,4 @@
-torch
-fairscale
-fire
-sentencepiece
+torch==2.16.0
+fairscale==0.4.13
+fire==0.7.1
+sentencepiece==0.2.3

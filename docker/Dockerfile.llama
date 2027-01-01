@@ -1,19 +1,8 @@
-FROM nvcr.io/nvidia/pytorch:23.01-py3
+FROM pytorch/pytorch:2.16.0-cuda13.2-cudnn9-runtime
 LABEL org.opencontainers.image.authors="soulteary@gmail.com"
 WORKDIR /app
-
-COPY app/requirements.txt ./
-COPY app/setup.py ./
-
-RUN pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple && \
-    python -m pip install --upgrade pip
-RUN pip install wheel && \
-    python setup.py bdist_wheel && \
-    pip install -r requirements.txt && \
-    pip install -e . && \
-    pip install gradio
-
-COPY app ./
+COPY app/ ./
+RUN python -m pip install --no-cache-dir -r requirements.txt gradio==6.34.0 && \
+    python -m pip install --no-cache-dir --no-deps .
 COPY webui/llama.py ./webapp.py
-
 CMD ["torchrun", "--nproc_per_node", "1", "webapp.py"]
